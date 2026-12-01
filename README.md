@@ -111,15 +111,29 @@ On a failed transaction the fee is measured from the payer's balance, not from w
 you charged. The state hash covers the case's own accounts and the keys its transaction marks
 writable.
 
+## Handing in a milestone
+
+Your repository is your own: created from the template in your GitHub account, public. For each
+milestone, tag the commit you hand in and send the link:
+
+```bash
+git tag m1 && git push origin m1
+# send: https://github.com/<you>/<your repo>/tree/m1
+```
+
+The tag is what gets scored, so later commits don't change it. Only `crates/engine` is
+scored, on the dev corpus and on the held-out corpus. Your teacher also reads `SPEC.md`,
+`DIVERGENCE.md` and `TIMELOG.md` at that tag.
+
 ## What you submit
 
-0. `TIMELOG.md`, filled in as you go. The day budgets for this track come from it.
+0. `TIMELOG.md`, filled in as you go. The day budgets for this project come from it.
 1. This repository, with `SPEC.md`: a section for each stage, written before its code.
 2. The conformance table by stage, with the case count beside every number.
 3. `DIVERGENCE.md`, the divergence log.
 4. The week-2 program running inside your engine (M5), or where the build stopped and why.
 5. Before and after numbers that include correctness.
-6. Your calibration score and harness delta, as in every track.
+6. Your calibration score and harness delta, as in every project of the course.
 
 ## The corpus
 

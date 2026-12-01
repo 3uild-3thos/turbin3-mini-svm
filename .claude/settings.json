@@ -21,6 +21,9 @@
       "Bash(git push *)"
     ]
   },
+  "enabledPlugins": {
+    "turbin3-harness@turbin3": true
+  },
   "extraKnownMarketplaces": {
     "turbin3": {
       "source": {
@@ -28,8 +31,5 @@
         "repo": "3uild-3thos/turbin3-plugins"
       }
     }
-  },
-  "enabledPlugins": {
-    "turbin3-harness@turbin3": true
   }
 }
