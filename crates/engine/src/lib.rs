@@ -39,13 +39,13 @@ mod tests {
     use svm_lab_record::example_case;
 
     #[test]
-    fn the_stub_says_not_implemented_and_changes_nothing() {
+    fn bytes_that_are_not_a_transaction_change_nothing_and_cost_nothing() {
+        // True at every milestone, so it never has to be deleted: at M0 the stub runs nothing,
+        // and from M1 these four bytes are rejected at S1, before any fee or any change.
         let case = example_case();
         let run = StudentEngine.run(&case.input());
 
-        assert_eq!(run.result, Outcome::NotImplemented);
-        assert_eq!(run.error.as_deref(), Some("NotImplemented"));
-        assert_eq!(run.stage, None);
+        assert_ne!(run.result, Outcome::Ok);
         assert_eq!(run.fee_reported, 0);
         assert_eq!(run.accounts_after, case.accounts_before());
     }
