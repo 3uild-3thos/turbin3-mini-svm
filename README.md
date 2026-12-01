@@ -125,6 +125,18 @@ The tag is what gets scored, so later commits don't change it. Only `crates/engi
 scored, on the dev corpus and on the held-out corpus. Your teacher also reads `SPEC.md`,
 `DIVERGENCE.md` and `TIMELOG.md` at that tag.
 
+## When your teacher announces an update
+
+New test cases or a fix to the checker don't reach your repository on their own: a repository
+made from a template never hears from it again. Run this, read the commit it makes, then push:
+
+```bash
+bash scripts/update-starter.sh
+```
+
+It replaces only what the template owns (the checker, the test cases, the scripts, CI, the
+agent's rules). `crates/engine`, `SPEC.md`, `DIVERGENCE.md` and `TIMELOG.md` are never touched.
+
 ## What you submit
 
 0. `TIMELOG.md`, filled in as you go. The day budgets for this project come from it.
