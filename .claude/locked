@@ -1,0 +1,12 @@
+# Files the agent may not change: the judge, the test set and the rules.
+# A person changes them, on purpose. One glob per line; * also matches /.
+crates/harness/*
+crates/record/*
+corpus/*
+scripts/*
+.github/*
+Cargo.toml
+rust-toolchain.toml
+CLAUDE.md
+.claude/locked
+.claude/settings.json

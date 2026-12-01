@@ -1,0 +1,21 @@
+[package]
+name = "svm-lab-engine"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "The student's mini-SVM. It must not depend on LiteSVM or on the harness: scripts/check-engine-deps.sh fails the build if it does."
+
+[dependencies]
+svm-lab-record.workspace = true
+# The Solana data types the rules allow, declared from the start at the versions the reference
+# uses, so that decoding a transaction never needs a change to Cargo.lock. Unused at M0.
+bincode.workspace = true
+solana-account.workspace = true
+solana-address.workspace = true
+solana-hash.workspace = true
+solana-instruction-error.workspace = true
+solana-message.workspace = true
+solana-signature.workspace = true
+solana-transaction.workspace = true
+solana-transaction-error.workspace = true

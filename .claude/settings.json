@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "TURBIN3_GATES_MODE": "enforce",
+    "TURBIN3_TEST_CMD": "cargo test --workspace"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cargo build *)",
+      "Bash(cargo check *)",
+      "Bash(cargo test *)",
+      "Bash(cargo run *)",
+      "Bash(cargo fmt *)",
+      "Bash(cargo clippy *)",
+      "Bash(bash scripts/check-engine-deps.sh)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(git push *)"
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "turbin3": {
+      "source": {
+        "source": "github",
+        "repo": "3uild-3thos/turbin3-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "turbin3-harness@turbin3": true
+  }
+}

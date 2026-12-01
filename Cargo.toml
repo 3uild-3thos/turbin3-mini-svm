@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/record",
+    "crates/engine",
+    "crates/harness",
+]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.97.1"
+publish = false
+
+[workspace.dependencies]
+# The reference engine. Pinned exactly: a score only means something against one version.
+# `persistence-internal` is used for one call: seeding the replay history with the signatures a
+# case says were already processed. The exact pin above is what makes an internal API safe.
+litesvm = { version = "=0.18.2", features = ["persistence-internal"] }
+
+svm-lab-record = { path = "crates/record" }
+svm-lab-engine = { path = "crates/engine" }
+
+base64 = "0.22"
+bincode = "1.3"
+bs58 = "0.5"
+indexmap = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+# The Solana data types, at the versions LiteSVM 0.18.2 itself uses.
+solana-account = "4.3.0"
+solana-address = "~2.7.0"
+solana-compute-budget-interface = "~3.1.0"
+solana-hash = "~4.6.0"
+solana-instruction = "~3.5.0"
+solana-instruction-error = "2.5"
+solana-keypair = "3.1.2"
+solana-message = "4.2.4"
+solana-signature = { version = "~3.5.2", features = ["verify"] }
+solana-signer = "3.0.1"
+solana-system-interface = { version = "3.2.0", features = ["bincode"] }
+solana-transaction = { version = "4.1.5", features = ["serde"] }
+solana-transaction-error = "~3.4.0"
