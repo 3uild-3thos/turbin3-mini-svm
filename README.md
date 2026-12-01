@@ -21,7 +21,7 @@ The second command scores your engine. Today it is an empty stub, so every stage
 Stage  Cases Agree  Share  Top mismatching field
 S1        37     0     0%  result
 ...
-Total    277     0     0%
+Total    290     0     0%
 ```
 
 `--diffs` lists, for every case you got wrong, the fields that differed. To see what the

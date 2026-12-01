@@ -3,7 +3,7 @@
 
 use std::{collections::BTreeMap, fmt};
 
-use svm_lab_record::{Engine, Observation, Stage};
+use svm_lab_record::{Engine, Observation, Outcome, Stage};
 
 use crate::{
     compare::{mismatches, Field},
@@ -136,6 +136,23 @@ impl Report {
         self.verdicts.iter().filter(|v| v.agrees()).count()
     }
 
+    /// Cases this engine rejected at an earlier stage than the reference stopped at, counted by
+    /// the stage where this engine rejected them. A rule that is too strict shows up here: the
+    /// case it loses belongs to a later stage, so its own stage's row looks perfect.
+    pub fn rejected_too_early(&self) -> BTreeMap<Stage, usize> {
+        let mut out = BTreeMap::new();
+        for v in &self.verdicts {
+            if v.candidate.result == Outcome::Error {
+                if let Some(at) = v.candidate.stage {
+                    if at < v.stage {
+                        *out.entry(at).or_insert(0) += 1;
+                    }
+                }
+            }
+        }
+        out
+    }
+
     /// Agreement over the whole corpus, from 0.0 to 1.0. `None` when nothing was scored.
     pub fn agreement(&self) -> Option<f64> {
         (self.cases() > 0).then(|| self.agree() as f64 / self.cases() as f64)
@@ -172,6 +189,17 @@ impl fmt::Display for Report {
             self.agree(),
             share(self.agree(), self.cases())
         )?;
+        let early = self.rejected_too_early();
+        if !early.is_empty() {
+            let total: usize = early.values().sum();
+            let by_stage: Vec<String> = early.iter().map(|(s, n)| format!("{s} {n}")).collect();
+            writeln!(
+                f,
+                "Rejected too early: {total} case(s) the reference took further, rejected at {} \
+                 (a rule there is too strict)",
+                by_stage.join(", ")
+            )?;
+        }
         if !self.corpus_bugs.is_empty() {
             writeln!(f, "\nCorpus bugs (not scored): {}", self.corpus_bugs.len())?;
             for bug in &self.corpus_bugs {
